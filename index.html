@@ -934,12 +934,11 @@ backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduceMotio
 
 /* Cinematic loader: longer minimum display with a hard fail-safe. */
 (()=>{
- const loader=document.getElementById("introLoader");let dismissed=false;
- const hide=()=>{if(dismissed||!loader)return;dismissed=true;loader.classList.add("is-hidden");window.setTimeout(()=>loader.remove(),800);};
- const start=()=>window.setTimeout(hide,window.matchMedia("(prefers-reduced-motion: reduce)").matches?500:3100);
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
- window.addEventListener("load",()=>{if(!dismissed)window.setTimeout(hide,3100);},{once:true});
- window.setTimeout(hide,7000);
+  const loader=document.getElementById("introLoader");let dismissed=false;
+  const hide=()=>{if(dismissed||!loader)return;dismissed=true;loader.classList.add("is-hidden");window.setTimeout(()=>loader.remove(),400);};
+  const start=()=>window.setTimeout(hide,2000);
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
+  window.setTimeout(hide,2500);
 })();
 
 function enableInteractiveMarquee(trackId, speed = 0.65) {
