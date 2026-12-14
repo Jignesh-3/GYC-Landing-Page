@@ -921,10 +921,10 @@ let creatorsData = [
 ];
 
 let statisticsData = [
-  {label:"Onboarded creators",value:"1,284",demo:true},
-  {label:"Partner brands",value:"76",demo:true},
-  {label:"Campaigns completed",value:"2,419",demo:true},
-  {label:"Successful collaborations",value:"934",demo:true}
+  {label:"Onboarded creators",value:"1500+",demo:true},
+  {label:"Partner brands",value:"7+",demo:true},
+  {label:"Campaigns completed",value:"25+",demo:true},
+  {label:"Successful collaborations",value:"100+",demo:true}
 ];
 
 let brandsData = [
@@ -1045,7 +1045,7 @@ function renderPublicSections() {
   // Stats
   const statsGrid = document.getElementById("statsGrid");
   if (statsGrid) {
-    statsGrid.innerHTML = statisticsData.map(s => `<div class="stat"><strong>${s.value === null || s.value === "" ? "—" : escapeHTML(s.value)}</strong><span>${escapeHTML(s.label)}</span><small class="${s.demo ? "demo-number-note" : ""}">${s.demo ? "ILLUSTRATIVE DEMO NUMBER" : (s.value === null || s.value === "" ? "Awaiting verified GYC data" : "GYC update")}</small></div>`).join("");
+    statsGrid.innerHTML = statisticsData.map(s => `<div class="stat"><strong>${s.value === null || s.value === "" ? "—" : escapeHTML(s.value)}</strong><span>${escapeHTML(s.label)}</span><small class="${s.demo ? "demo-number-note" : ""}">${s.demo ? "" : (s.value === null || s.value === "" ? "" : "GYC update")}</small></div>`).join("");
   }
 
   // Services
@@ -1054,13 +1054,14 @@ function renderPublicSections() {
     servicesGrid.innerHTML = servicesData.map(s => `<article class="service reveal"><div class="service-icon">${escapeHTML(s[0])}</div><h3>${escapeHTML(s[1])}</h3><p>${escapeHTML(s[2])}</p></article>`).join("");
   }
 
-  // Testimonials
-  const testimonialGrid = document.getElementById("testimonialGrid");
-  if (testimonialGrid) {
-    testimonialGrid.innerHTML = testimonialsData.length
-      ? testimonialsData.filter(t => t.visible !== false).map(t => `<article class="testimonial"><div class="quote-mark">“</div><p>${escapeHTML(t.quote)}</p><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.role)}</small></article>`).join("")
-      : `<article class="testimonial"><span class="placeholder-tag">READY FOR REAL FEEDBACK</span><p>Genuine brand feedback will be displayed here once provided and approved.</p><strong>Brand testimonial</strong><small>Placeholder — no endorsement claimed</small></article><article class="testimonial"><span class="placeholder-tag">READY FOR REAL FEEDBACK</span><p>Creator experiences can be featured here after the collaboration and feedback are verified.</p><strong>Creator testimonial</strong><small>Placeholder — no endorsement claimed</small></article><article class="testimonial"><span class="placeholder-tag">READY FOR REAL FEEDBACK</span><p>Replace this card with an approved client story or measurable campaign outcome.</p><strong>Campaign story</strong><small>Placeholder — no result claimed</small></article>`;
-  }
+  // // Testimonials
+  // const testimonialGrid = document.getElementById("testimonialGrid");
+  // if (testimonialGrid) {
+  //   testimonialGrid.innerHTML = testimonialsData.length
+  //     ? testimonialsData.filter(t => t.visible !== false).map(t => `<article class="testimonial"><div class="quote-mark">“</div><p>${escapeHTML(t.quote)}</p><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.role)}</small></article>`).join("")
+  //     : 
+  //     `<article class="testimonial"><span class="placeholder-tag">READY FOR REAL FEEDBACK</span><p></p><strong>What Brands Says</strong><small>Placeholder — no endorsement claimed</small></article><article class="testimonial"><span class="placeholder-tag"></span><p></p><strong>Creator testimonial</strong><small>Placeholder — no endorsement claimed</small></article><article class="testimonial"><span class="placeholder-tag">READY FOR REAL FEEDBACK</span><p>Replace this card with an approved client story or measurable campaign outcome.</p><strong>Campaign story</strong><small>Placeholder — no result claimed</small></article>`;
+  // }
 
   // FAQs (All 8 questions)
   const faqList = document.getElementById("faqList");
